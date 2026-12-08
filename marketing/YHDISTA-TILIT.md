@@ -7,9 +7,9 @@ Kun vaiheet on tehty, putki julkaisee itse. Instagramin token uusiutuu automaatt
 
 ---
 
-## Vaihe 1: Claude API (2 min)
-1. https://console.anthropic.com → Billing → lisää maksutapa ja noin 20 $ saldoa.
-2. API Keys → Create Key → tallenna nimellä **ANTHROPIC_API_KEY**.
+## Vaihe 1: Claude API (ohita – ilmainen tila käytössä)
+Putki käyttää valmista tekstipankkia (`content_bank.yaml`), joten Claude-avainta ei tarvita. Uusi tekstierä: pyydä Claudelta projektissa.
+Jos haluat myöhemmin agenttien kirjoittavan tekstit itse: tallenna **ANTHROPIC_API_KEY** ja vaihda `config.yaml`:ssa `use_api: true` (noin 10–25 $/kk).
 
 ## Vaihe 2: Kuvien julkinen säilö, Cloudflare R2 (10 min)
 Instagram hakee kuvat julkisesta osoitteesta, joten ne tarvitsevat säilön.

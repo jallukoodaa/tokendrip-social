@@ -115,15 +115,23 @@ def check_rules(platform: str, text: str) -> list[str]:
     return problems
 
 
-# ---------- offline-tekstit ----------
+# ---------- ilmainen tila: tekstit pankista ----------
 def offline_copy(post: dict, platform: str) -> PlatformCopy:
+    from . import bank
     plan = post["plan"]
     slug = plan["products"][0]
-    txt = product(slug)["text"]
-    tail = {"x": f" {product_url(slug)}", "facebook": f"\n{product_url(slug)}"}.get(platform, "\nlink in bio")
-    return PlatformCopy(caption=f"{plan['hook']}\n\"{txt}\"{tail}",
-                        hashtags=["claude", "ai", "devhumor", "programmerhumor", "streetwear", "vibecoding"],
-                        alt_text=f"T-shirt mockup with the text: {product(slug)['text']}")
+    live = CONFIG["brand"].get("store_live", False)
+    body = bank.caption(slug, platform)
+    if plan["format"] != "single" and platform != "x":
+        body = f"{plan['hook']}\n\n{body}"
+    if len(plan["products"]) > 1 and platform in ("instagram", "tiktok", "facebook"):
+        body += "\nWhich one are you?"
+    if live:
+        tail = {"x": f" {product_url(slug)}", "facebook": f"\n{product_url(slug)}"}.get(platform, "\nlink in bio")
+    else:
+        tail = "" if platform == "x" else "\nStore opening soon. Follow so you don't miss the drop."
+    return PlatformCopy(caption=body + tail, hashtags=bank.hashtags(platform),
+                        alt_text="T-shirt mockups with printed text: " + "; ".join(product(s)["text"] for s in plan["products"]))
 
 
 # ---------- pääfunktio ----------

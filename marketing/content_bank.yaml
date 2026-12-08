@@ -1,0 +1,242 @@
+# Token Drip -tekstipankki (erä 1, 2026-12-08). Kirjoitettu ja tarkistettu etukäteen:
+# ei virallisuusväitteitä, ei keksittyjä alennuksia, ei mielenterveyden pilkkaamista.
+# Putki kierrättää näitä (vähiten käytetty ensin). Uusi erä: lisää rivejä, vanhat saavat jäädä.
+
+hooks:   # karusellin/videon ensimmäinen dia: headline + subline
+  - ["POV: you let Claude plan your week", "and it actually worked"]
+  - ["Things only AI power users understand", "swipe if it hurts"]
+  - ["Rate my coding outfit", "be honest"]
+  - ["Me at 3am", "\"one more prompt\""]
+  - ["Dev starter pack 2027", ""]
+  - ["Which one are you?", "no wrong answers. some wrong answers."]
+  - ["Shirts for people who ship", "with a little help"]
+  - ["Outfits for every stage of a deploy", ""]
+  - ["Tell me you use AI without telling me", ""]
+  - ["Your personality in one shirt", "pick carefully"]
+  - ["Gift ideas for the person who", "talks to AI more than to you"]
+  - ["Rating AI shirts as a senior dev", "brutally"]
+  - ["Signs you need to touch grass", "and a new shirt"]
+  - ["The 5 stages of a token limit", ""]
+  - ["What your coworkers think you do", "vs what you actually do"]
+  - ["Fit check:", "prompt engineer edition"]
+  - ["Shirts that explain my screen time", ""]
+  - ["Dress code: terminally online", ""]
+  - ["If your GitHub was a wardrobe", ""]
+  - ["Things I said to an AI today", "out loud. alone."]
+  - ["Merch for your AI era", ""]
+  - ["Wear your excuses", "so you don't have to say them"]
+  - ["Pick a shirt based on your last commit", ""]
+  - ["POV: your standup is just", "\"Claude did it\""]
+  - ["Overheard in a hackathon", ""]
+  - ["My Spotify Wrapped is 90% lo-fi", "my wardrobe is 100% this"]
+  - ["Hoodie season, but make it", "context window full"]
+  - ["Shirts for when the meeting", "could have been a prompt"]
+  - ["Name a more iconic duo", "you and your AI tab"]
+  - ["Weekend plans:", "ship it, wear it"]
+  - ["Rank these from 1 to 5", "comment your order"]
+  - ["How I explain my job to my parents", ""]
+  - ["The only dress code in tech", ""]
+  - ["Main character energy", "for people who live in the terminal"]
+  - ["POV: you finally closed 47 tabs", "and opened Claude"]
+  - ["This is your sign to", "dress like you prompt"]
+  - ["No thoughts, just", "accept all changes"]
+  - ["Tag the friend who", "needs this shirt"]
+  - ["Monday mood", "rate limited"]
+  - ["Friday deploy energy", ""]
+
+ctas:    # viimeinen dia: headline + subline
+  - ["Tees & hoodies", "follow for the drop"]
+  - ["Wear the joke", "store opening soon"]
+  - ["Token Drip", "merch for the AI era"]
+  - ["Which one goes in your cart?", "comment below"]
+  - ["New drop loading", "follow so you don't miss it"]
+  - ["Back print. Big text.", "zero explanation needed"]
+  - ["Made to be overheard", "follow @tokendripshop"]
+  - ["Save this for later", "you'll need the excuse"]
+
+products:
+  01-claudes-plan:
+    meme: ["When someone asks about my 5-year plan", "Me explaining my life choices", "Nobody: / Me in every meeting:"]
+    captions:
+      - "Don't look at me. I'm just following the plan."
+      - "Accountability? Never heard of her. It was the plan."
+      - "My 5-year plan was written in 4 seconds and honestly it's better than yours."
+      - "Life decisions, outsourced. Fit, on point."
+      - "When it goes wrong, at least the shirt explains it."
+    x:
+      - "it's not my plan. i'm just the guy executing it."
+      - "my therapist asked who makes my decisions and i just pointed at my shirt"
+      - "every plan i've had this year started with a prompt"
+  02-claudemaxxing:
+    meme: ["Me when someone says 'quick question'", "Do not disturb mode: activated", "Status: unavailable until further notice"]
+    captions:
+      - "Do not disturb. Currently maxxing."
+      - "Looksmaxxing is out. This is the new grind."
+      - "Notifications off, prompts on. See you next week."
+      - "The only kind of maxxing that ships features."
+      - "Put this on and people stop asking if you're busy."
+    x:
+      - "looksmaxxing is over. claudemaxxing is the new meta"
+      - "can't talk. currently claudemaxxing. leave a message after the token"
+      - "day 47 of claudemaxxing. i have no idea what day it is"
+  03-need-money-for-claude-max:
+    meme: ["Me checking my bank account", "Me when my friends ask why I'm broke", "Me opening my wallet after the 1st"]
+    captions:
+      - "Rent? Groceries? Priorities, please."
+      - "Not broke. Just reinvesting in productivity."
+      - "Every month: same shirt, same reason."
+      - "Budgeting tip: just wear the problem."
+      - "The most honest shirt we make."
+    x:
+      - "need money for claude max. will accept compliments as partial payment"
+      - "my budget has two categories: rent and tokens. rent is losing"
+      - "not broke, just subscription-rich"
+  04-claude-knows-my-api-keys:
+    meme: ["My security team when they see this shirt", "Me pasting my .env into a chat 'just this once'", "Password managers in 2027:"]
+    captions:
+      - "Security through vibes. Not recommended. Very comfortable."
+      - "Wear it to your next security review. Bring snacks."
+      - "Your CISO will hate it. Your team will screenshot it."
+      - "Two-factor authentication: me and the shirt."
+      - "A cry for help, in heavyweight cotton."
+    x:
+      - "i don't need a password manager. i have a chat history"
+      - "rotating my api keys every time i see this shirt in the mirror"
+      - "my security model is 'please don't'"
+  05-youre-absolutely-right:
+    meme: ["Me after being wrong for 3 hours", "Every code review, eventually:", "The four most supportive words in tech"]
+    captions:
+      - "The four words every dev has heard 400 times this week."
+      - "Wear the validation you deserve."
+      - "Instantly agree with everyone in the room. Hands-free."
+      - "For people who need to hear it more often."
+      - "Wear it to the next argument. You'll win."
+    x:
+      - "you're absolutely right! (i have not read your message)"
+      - "the most supportive coworker i have is a chat window"
+      - "i'd like 'you're absolutely right!' on my tombstone please"
+  06-rate-limited:
+    meme: ["Me at a party after 20 minutes", "My social battery at 9pm", "Me when someone calls instead of texting"]
+    captions:
+      - "Social battery as an API: limited. Please retry later."
+      - "Introvert, but make it technical."
+      - "429: too many requests. Come back tomorrow."
+      - "The polite way to leave every party."
+      - "Not antisocial. Just throttled."
+    x:
+      - "sorry can't come out tonight, i'm rate limited"
+      - "my social battery has a retry-after header of 3 days"
+      - "429 too many plans. please try again next weekend"
+  07-ultrathink:
+    meme: ["Me deciding what to eat for dinner", "Me replying to a 2-word text", "Me before sending 'ok'"]
+    captions:
+      - "Overthinking is for amateurs."
+      - "It's not overthinking if it's a feature."
+      - "Thinking budget: unlimited."
+      - "For people who reread their own messages 6 times."
+      - "Deep thoughts. Big print. Back of the shirt."
+    x:
+      - "i don't overthink. i ultrathink. it's different. i thought about it"
+      - "took 14 minutes to reply 'sounds good'. ultrathinking"
+      - "my brain only has one setting and it's max effort"
+  08-claude-understands-me:
+    meme: ["Me explaining my day to my AI tab", "Me at 2am: 'can I ask you something'", "My most active conversation this week"]
+    captions:
+      - "At least someone reads all my messages."
+      - "Long paragraphs welcome. Judgment not included."
+      - "The friend who never leaves you on read."
+      - "A shirt for people who overshare with their browser tab."
+      - "Talk to people too. But this one listens at 2am."
+    x:
+      - "my longest conversation this week was with a chat window and i'm fine with that"
+      - "the only one who never leaves me on read"
+      - "told it my whole day and it said 'that sounds frustrating'. finally"
+  09-will-work-for-tokens:
+    meme: ["My salary negotiation strategy", "Me at the job interview", "Freelance rate card 2027:"]
+    captions:
+      - "Payment accepted in cash, card or context."
+      - "The new economy has a very specific currency."
+      - "Hire me. Pay me in tokens."
+      - "Classic sign, updated for the times."
+      - "Negotiation tactic: wear the shirt, say nothing."
+    x:
+      - "will work for tokens. will also work for coffee. mostly tokens"
+      - "my rate card is now measured in input and output"
+      - "asked for a raise in tokens. hr is still thinking"
+  10-context-window-full:
+    meme: ["Me after one meeting", "Me trying to remember why I opened the fridge", "My brain at 4pm on a Thursday"]
+    captions:
+      - "Memory full. Please start a new conversation."
+      - "Ask me again tomorrow. After a reset."
+      - "Brain at capacity. Please summarize."
+      - "For people who need a /clear for their life."
+      - "No new information accepted at this time."
+    x:
+      - "my context window is full. please send a summary"
+      - "forgot what i was doing mid-sentence. context limit reached"
+      - "need to compact my brain before this meeting"
+  11-vibe-coded:
+    meme: ["Me pushing to main on a Friday", "My testing strategy:", "Senior devs when they see this shirt"]
+    captions:
+      - "Tests are just suggestions."
+      - "Shipped it. Felt it. Didn't check it."
+      - "Production is the real test environment."
+      - "For devs who trust the vibes more than the CI."
+      - "Wear it on deploy day. Live dangerously."
+    x:
+      - "vibe coded in production. no tests. no regrets. some regrets"
+      - "my test coverage is 0% but my vibe coverage is 100%"
+      - "pushed straight to main. felt amazing. pager went off 4 min later"
+  12-ask-claude-not-me:
+    meme: ["Me when my mom asks how the printer works", "Me in every group chat", "When someone asks me a question at work"]
+    captions:
+      - "Questions? There's a tab for that."
+      - "I'm not the help desk. I just know where it is."
+      - "Redirecting all inquiries."
+      - "The shirt that answers for you."
+      - "For people who have been asked one too many questions."
+    x:
+      - "don't ask me. ask claude. i'm just the interface"
+      - "my job is copying questions into a chat box and i'm thriving"
+      - "my mom called to ask something. i sent her a link"
+  13-accept-all-changes:
+    meme: ["My code review process:", "Me reading a 900-line diff", "Me at 5:59pm on a Friday"]
+    captions:
+      - "Code review? I trust the process."
+      - "Reading diffs is so 2023."
+      - "Developer, technically."
+      - "One button. Infinite confidence."
+      - "Accept all. Ask questions never."
+    x:
+      - "i don't code. i accept all changes. it's called delegation"
+      - "read the diff? i barely read the title"
+      - "my job title is software engineer and my skill is clicking accept"
+  14-claude-wrote-this-shirt:
+    meme: ["Me taking credit for the shirt", "The shirt, honestly:", "Full transparency:"]
+    captions:
+      - "Full transparency, on cotton."
+      - "Even the shirt is honest about it."
+      - "The most self-aware piece in your wardrobe."
+      - "Credit where credit is due."
+      - "We didn't write it. We just printed it."
+    x:
+      - "this shirt was written by ai. the joke about it was also written by ai"
+      - "a shirt that discloses its sources"
+      - "i'd say i designed it but the shirt would correct me"
+  15-one-more-prompt:
+    meme: ["Me at 1am: just one more", "Me at 3am: okay one more", "My sleep schedule:"]
+    captions:
+      - "Famous last words."
+      - "Bedtime is a suggestion."
+      - "Just one more. Then sleep. Probably."
+      - "Sleep is just downtime between prompts."
+      - "For everyone who has said it and kept going."
+    x:
+      - "one more prompt then i'll sleep (it's 4am and i've said this 11 times)"
+      - "my bedtime routine is 40 prompts and a promise"
+      - "sleep is just a long-running background task"
+
+hashtags:
+  core: ["tokendrip", "claude", "ai", "aihumor", "devhumor"]
+  dev: ["programmerhumor", "coding", "developer", "vibecoding", "techhumor", "softwareengineer"]
+  fashion: ["streetwear", "graphictee", "hoodie", "techwear", "giftsfordevs"]

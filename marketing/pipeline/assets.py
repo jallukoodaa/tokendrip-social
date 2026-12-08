@@ -140,12 +140,48 @@ def tee_mockup(slug: str, tee_color: str, width: int) -> Image.Image:
     return out.resize((width, width), Image.LANCZOS)
 
 
+# ---------- valokuvamockupit (assets/photos/<garment>_<slug>_<color>.jpg) ----------
+PHOTOS_DIR = ROOT / "assets" / "photos"
+
+
+def photo_mockup(slug: str, color: str, slide: dict) -> Image.Image | None:
+    garment = slide.get("garment") or ("hoodie" if int(hashlib.md5(
+        (slug + (slide.get("headline") or "")).encode()).hexdigest(), 16) % 3 == 0 else "tee")
+    for g in (garment, "tee", "hoodie"):
+        p = PHOTOS_DIR / f"{g}_{slug}_{color}.jpg"
+        if p.exists():
+            return Image.open(p).convert("RGB")
+    return None
+
+
+def _photo_slide(slide: dict, size: tuple[int, int], photo: Image.Image) -> Image.Image:
+    W, H = size
+    bg = photo.getpixel((6, 6))
+    fg = C["text_dark"] if sum(bg) > 380 else C["text_light"]
+    im = Image.new("RGB", size, bg)
+    d = ImageDraw.Draw(im)
+    tall = H / W > 1.5
+    pw = W if tall else int(W * 0.86)
+    top = int(H * 0.30) if tall else H - pw - 20
+    im.paste(photo.resize((pw, pw), Image.LANCZOS), ((W - pw) // 2, top))
+    head = slide.get("headline") or ""
+    if head:
+        draw_block(d, head, "black", (70, int(H * 0.05), W - 70, top - 10), fg, 92 if tall else 80,
+                   align="left" if slide.get("kind") == "meme" else "center")
+    if slide.get("subline"):
+        draw_block(d, slide["subline"], "semi", (80, int(H * 0.86), W - 80, int(H * 0.91)), fg, 46)
+    _footer(d, size, fg)
+    return im
+
+
 # ---------- diat ----------
 def _footer(draw, size, color):
     W, H = size
     b = CONFIG["brand"]
     f = font("mono", 30)
     draw.text((60, H - 80), b["handle"], font=f, fill=color)
+    if not b.get("store_live", False):
+        return
     host = urlparse(b["store_url"]).netloc or b["store_url"]
     draw.text((W - 60 - draw.textlength(host, font=f), H - 80), host, font=f, fill=color)
 
@@ -172,7 +208,11 @@ def render_slide(slide: dict, size: tuple[int, int]) -> Image.Image:
         _footer(d, size, fg)
         return im
 
-    # product / meme
+    # product / meme: valokuvamockup (selkäpainatus), jos löytyy
+    photo = photo_mockup(slug, tee_color, slide) if slug else None
+    if photo is not None:
+        return _photo_slide(slide, size, photo)
+
     light_bg = tee_color == "black"
     bg = C["bg_light"] if light_bg else C["bg_dark"]
     fg = C["text_dark"] if light_bg else C["text_light"]

@@ -106,52 +106,48 @@ def llm_plan(start: date) -> WeekPlan:
                           schema=WeekPlan, effort=CONFIG["claude"]["planner_effort"], tag="planner")
 
 
-# ---------- offline-varasuunnitelma (ilman API-avainta tai jos API ei vastaa) ----------
-HOOKS = [
-    ("POV: you let Claude plan your week", "and it actually worked"),
-    ("Things only AI power users understand", ""),
-    ("Rate my coding outfit", "be honest"),
-    ("Me at 3am: one more prompt", "the prompt:"),
-    ("Dev starter pack 2027", ""),
-    ("When the AI says", "\"You're absolutely right!\""),
-    ("Shirts for people who ship", "with a little help"),
-]
-
-
+# ---------- ilmainen tila: suunnitelma tekstipankista ----------
 def offline_plan(start: date) -> WeekPlan:
+    from . import bank
     rng = random.Random(start.toordinal())
     products = [p["slug"] for p in CATALOG["products"]]
     rng.shuffle(products)
     quotas = {p: platform_cfg(p)["posts_per_week"] for p in _enabled_platforms()}
     posts: list[PlannedPost] = []
-    formats = ["carousel", "video", "single"]
-    targets, used, k, total = dict(quotas), {p: 0 for p in quotas}, 0, 14
-    for i in range(7):
-        d = start + timedelta(days=i)
-        for j, slot in enumerate(_slots(d)[:2]):
-            k += 1
-            # jaetaan kiintiö tasaisesti koko viikolle
-            plats = [p for p in targets if used[p] < -(-targets[p] * k // total)]
-            if not plats:
-                continue
-            for p in plats:
-                used[p] += 1
-            fmt = formats[(i + j) % 3]
-            a, b = products[(2 * i + j) % len(products)], products[(2 * i + j + 5) % len(products)]
-            hook, sub = HOOKS[(i + j) % len(HOOKS)]
-            if fmt == "single":
-                slides = [Slide(kind="product", headline="", subline="", product_slug=a, tee_color=rng.choice(["black", "white"]))]
-            else:
-                slides = [
-                    Slide(kind="hook", headline=hook, subline=sub, product_slug="", tee_color="black"),
-                    Slide(kind="product", headline="", subline="", product_slug=a, tee_color="black"),
-                    Slide(kind="product", headline="", subline="", product_slug=b, tee_color="white"),
-                    Slide(kind="cta", headline="Tees & hoodies", subline="link in bio", product_slug="", tee_color="black"),
-                ]
-            posts.append(PlannedPost(day=d.isoformat(), time=slot, platforms=plats, format=fmt,
-                                     concept=f"{hook} / {a}", hook=hook, products=[a, b] if fmt != "single" else [a],
-                                     slides=slides, cta="Shop via link in bio"))
-    return WeekPlan(theme="offline fallback", posts=posts)
+    formats = ["carousel", "video", "single", "carousel", "video"]
+    targets, used, k = dict(quotas), {p: 0 for p in quotas}, 0
+    all_slots = [(start + timedelta(days=i), t) for i in range(7) for t in _slots(start + timedelta(days=i))]
+    total = len(all_slots)
+    pi = 0
+    for n, (d, slot) in enumerate(all_slots):
+        k += 1
+        plats = [p for p in targets if used[p] < -(-targets[p] * k // total)]
+        if not plats:
+            continue
+        for p in plats:
+            used[p] += 1
+        fmt = formats[n % len(formats)]
+        a, b = products[pi % len(products)], products[(pi + 1) % len(products)]
+        c1, c2 = rng.choice(["black", "white"]), rng.choice(["black", "white"])
+        if fmt == "single":
+            pi += 1
+            slides = [Slide(kind="meme", headline=bank.meme(a, rng), subline="", product_slug=a, tee_color=c1)]
+            prods, hook_txt = [a], slides[0].headline
+        else:
+            pi += 2
+            h, hs = bank.hook(rng)
+            ct, cs = bank.cta(rng)
+            slides = [
+                Slide(kind="hook", headline=h, subline=hs, product_slug="", tee_color="black"),
+                Slide(kind="meme", headline=bank.meme(a, rng), subline="", product_slug=a, tee_color=c1),
+                Slide(kind="meme", headline=bank.meme(b, rng), subline="", product_slug=b, tee_color=c2),
+                Slide(kind="cta", headline=ct, subline=cs, product_slug="", tee_color="black"),
+            ]
+            prods, hook_txt = [a, b], h
+        posts.append(PlannedPost(day=d.isoformat(), time=slot, platforms=plats, format=fmt,
+                                 concept=f"{hook_txt} / {a}", hook=hook_txt, products=prods,
+                                 slides=slides, cta="follow"))
+    return WeekPlan(theme="content bank", posts=posts)
 
 
 # ---------- tallennus ----------

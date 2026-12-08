@@ -18,6 +18,9 @@ _client: anthropic.Anthropic | None = None
 
 
 def available() -> bool:
+    from .settings import CONFIG
+    if not CONFIG.get("claude", {}).get("use_api", True):
+        return False
     return bool(env("ANTHROPIC_API_KEY") or env("ANTHROPIC_AUTH_TOKEN"))
 
 
