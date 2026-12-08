@@ -3,7 +3,9 @@
 name: social-pipeline
 on:
   schedule:
-    - cron: "*/30 * * * *"   # 30 min välein (UTC)
+    # Ajot vähän ennen julkaisuaikoja (UTC; Helsinki = UTC+2 talvella). 8 ajoa/pv pitää
+    # GitHubin ilmaiskiintiön (2000 min/kk yksityisille repoille) reilusti alittuvana.
+    - cron: "15 6,9,10,13,15,17,18,19 * * *"
   workflow_dispatch: {}
 concurrency:
   group: social-pipeline
