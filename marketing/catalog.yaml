@@ -1,0 +1,50 @@
+# Tuotteet. slug = kansion nimi designs-kansiossa. product_types = mitä tuotetta kaupassa myydään.
+# url: jos Shopifyn tuotesivun osoite poikkeaa mallista, aseta se tähän.
+products:
+  - slug: 01-claudes-plan
+    text: "IT'S NOT MY PLAN, IT'S CLAUDE'S PLAN"
+    angle: "letting AI make your life decisions"
+  - slug: 02-claudemaxxing
+    text: "DO NOT DISTURB, I'M CURRENTLY CLAUDEMAXXING"
+    angle: "-maxxing meme culture, deep work with AI"
+  - slug: 03-need-money-for-claude-max
+    text: "NEED MONEY FOR CLAUDE MAX"
+    angle: "broke but subscription-rich, 'need money for' meme format"
+  - slug: 04-claude-knows-my-api-keys
+    text: "I DON'T NEED A PASSWORD MANAGER, CLAUDE KNOWS MY API KEYS"
+    angle: "dev security chaos humor"
+  - slug: 05-youre-absolutely-right
+    text: "YOU'RE ABSOLUTELY RIGHT!"
+    angle: "the famous AI agreement catchphrase"
+  - slug: 06-rate-limited
+    text: "SORRY I CAN'T TALK RIGHT NOW, I'M RATE LIMITED"
+    angle: "social battery as API limits"
+  - slug: 07-ultrathink
+    text: "I DON'T OVERTHINK, I ULTRATHINK"
+    angle: "overthinkers, power users"
+  - slug: 08-claude-understands-me
+    text: "I DON'T NEED A THERAPIST, CLAUDE UNDERSTANDS ME"
+    angle: "parasocial AI relationship humor (keep it light, never mock mental health)"
+  - slug: 09-will-work-for-tokens
+    text: "WILL WORK FOR TOKENS"
+    angle: "classic 'will work for' sign, AI economy"
+  - slug: 10-context-window-full
+    text: "MY CONTEXT WINDOW IS FULL, ASK ME LATER"
+    angle: "mental overload as context limits"
+  - slug: 11-vibe-coded
+    text: "VIBE CODED IN PRODUCTION, NO TESTS, NO REGRETS"
+    angle: "vibe coding culture, devs"
+  - slug: 12-ask-claude-not-me
+    text: "DON'T ASK ME, ASK CLAUDE"
+    angle: "outsourcing every answer"
+  - slug: 13-accept-all-changes
+    text: "I DON'T CODE, I ACCEPT ALL CHANGES"
+    angle: "AI pair programming, accept-all button"
+  - slug: 14-claude-wrote-this-shirt
+    text: "CLAUDE WROTE THIS SHIRT"
+    angle: "meta joke, AI-made merch"
+  - slug: 15-one-more-prompt
+    text: "ONE MORE PROMPT THEN I'LL SLEEP"
+    angle: "late-night prompting addiction"
+
+product_types: ["tee", "hoodie"]

@@ -1,0 +1,7 @@
+.env
+output/
+state/*.db
+state/*.log
+logs/
+__pycache__/
+PAUSE

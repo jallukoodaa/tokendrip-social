@@ -1,0 +1,12 @@
+# Tulostaa TikTokin kirjautumislinkin (avaa se ja hyväksy brändin tilillä).
+name: tiktok-auth-link
+on: workflow_dispatch
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          REDIRECT: ${{ secrets.TIKTOK_REDIRECT_URI }}
+        run: |
+          python3 -c "import os,urllib.parse as u;print('https://www.tiktok.com/v2/auth/authorize/?'+u.urlencode({'client_key':os.environ['KEY'],'scope':'user.info.basic,video.publish,video.upload','response_type':'code','redirect_uri':os.environ['REDIRECT'],'state':'td'}))" >> $GITHUB_STEP_SUMMARY

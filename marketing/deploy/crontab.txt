@@ -1,0 +1,3 @@
+# Palvelimelle (esim. Hetzner/VPS, Raspberry Pi). Asenna: crontab -e ja liitä alla oleva rivi.
+# Muuta polku vastaamaan sijaintia. Ajo 30 min välein; lukko estää päällekkäiset ajot.
+*/30 * * * * cd /opt/social/marketing && flock -n /tmp/social.lock .venv/bin/python run.py tick >> state/cron.log 2>&1

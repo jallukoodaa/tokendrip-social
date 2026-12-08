@@ -1,0 +1,38 @@
+# Kertaluonteinen TikTok-kirjautuminen ilman omaa konetta.
+# Actions -> tiktok-auth -> Run workflow -> liitä koodi (code=...) heti kirjautumisen jälkeen (vanhenee minuuteissa).
+# Tokenit tallentuvat state/state.db:hen (yksityinen repo) ja uusiutuvat sen jälkeen automaattisesti.
+name: tiktok-auth
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "TikTokin palauttama code (osoiteriviltä)"
+        required: true
+concurrency:
+  group: social-pipeline
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: marketing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REDIRECT_URI: ${{ secrets.TIKTOK_REDIRECT_URI }}
+          CODE: ${{ inputs.code }}
+        run: python run.py tiktok-auth --code "$(python -c 'import os,urllib.parse;print(urllib.parse.unquote(os.environ["CODE"]))')"
+      - run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add -f state/state.db
+          git commit -m "state: tiktok auth" && git push
