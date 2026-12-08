@@ -1,0 +1,6 @@
+{"ts": "2026-12-08T12:38:58+00:00", "level": "info", "event": "tick.start", "dry_run": true, "llm": false}
+{"ts": "2026-12-08T12:38:58+00:00", "level": "info", "event": "planner.offline_fallback", "week": "2026-W50"}
+{"ts": "2026-12-08T12:38:58+00:00", "level": "info", "event": "planner.saved", "week": "2026-W50", "posts": 10, "theme": "offline fallback"}
+{"ts": "2026-12-08T12:39:00+00:00", "level": "info", "event": "build.ready", "post": "2026-W50-00", "platforms": ["instagram", "x", "tiktok"]}
+{"ts": "2026-12-08T12:39:02+00:00", "level": "info", "event": "build.ready", "post": "2026-W50-01", "platforms": ["x"]}
+{"ts": "2026-12-08T12:39:02+00:00", "level": "info", "event": "tick.end"}
